@@ -1,25 +1,27 @@
 :root {
-  --black: #080808;
-  --gold: #c9a84c;
-  --gold-light: #e8c96a;
-  --gold-dim: rgba(201, 168, 76, 0.15);
-  --cream: #f2ede4;
-  --white: #fafaf7;
-  --muted: rgba(242, 237, 228, 0.48);
-  --border: rgba(242, 237, 228, 0.13);
-  --border-strong: rgba(242, 237, 228, 0.22);
-  --gold-border: rgba(201, 168, 76, 0.26);
-  --surface: rgba(17, 17, 17, 0.92);
-  --surface-soft: rgba(255, 255, 255, 0.035);
-  --surface-strong: rgba(29, 29, 28, 0.94);
+  --black: #17211d;
+  --gold: #b9912e;
+  --gold-light: #d3ad45;
+  --gold-dim: rgba(185, 145, 46, 0.12);
+  --cream: #27322c;
+  --white: #111a16;
+  --muted: rgba(39, 50, 44, 0.62);
+  --border: rgba(39, 50, 44, 0.14);
+  --border-strong: rgba(39, 50, 44, 0.24);
+  --gold-border: rgba(185, 145, 46, 0.36);
+  --surface: rgba(255, 252, 244, 0.9);
+  --surface-soft: rgba(255, 255, 255, 0.62);
+  --surface-strong: rgba(247, 241, 226, 0.96);
   --panel: var(--surface);
   --panel-strong: var(--surface-strong);
-  --success: #6ed39a;
-  --success-bg: rgba(110, 211, 154, 0.11);
-  --warning: #e8c96a;
-  --warning-bg: rgba(232, 201, 106, 0.12);
-  --danger: #e58f75;
-  --danger-bg: rgba(229, 143, 117, 0.12);
+  --success: #1f8a5b;
+  --success-bg: rgba(31, 138, 91, 0.1);
+  --warning: #a87513;
+  --warning-bg: rgba(185, 145, 46, 0.12);
+  --danger: #b85b43;
+  --danger-bg: rgba(184, 91, 67, 0.1);
+  --page: #f4efe4;
+  --page-cool: #e8f1ea;
   --pad: clamp(1rem, 5vw, 3rem);
   --max: 1240px;
   font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
@@ -31,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--black);
+  background: var(--page);
 }
 
 body {
@@ -39,9 +41,9 @@ body {
   margin: 0;
   color: var(--cream);
   background:
-    radial-gradient(circle at 8% 8%, rgba(201, 168, 76, 0.1), transparent 28rem),
-    radial-gradient(circle at 88% 18%, rgba(67, 75, 92, 0.2), transparent 30rem),
-    var(--black);
+    radial-gradient(circle at 8% 8%, rgba(185, 145, 46, 0.16), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(73, 145, 102, 0.14), transparent 30rem),
+    linear-gradient(135deg, var(--page), var(--page-cool));
 }
 
 main {
@@ -70,8 +72,8 @@ select {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.34;
-  mix-blend-mode: overlay;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
 }
 
@@ -87,7 +89,7 @@ select {
   gap: 1.5rem;
   min-height: 76px;
   padding: 0 var(--pad);
-  background: rgba(8, 8, 8, 0.62);
+  background: rgba(255, 252, 244, 0.82);
   border-bottom: 1px solid var(--gold-border);
   backdrop-filter: blur(18px);
 }
@@ -121,7 +123,7 @@ select {
   display: flex;
   justify-self: center;
   gap: clamp(1rem, 3vw, 2rem);
-  color: var(--cream);
+  color: var(--black);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -148,7 +150,7 @@ select {
 .primary-nav a:hover,
 .primary-nav a:focus-visible,
 .primary-nav a.active-page {
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
 .primary-nav a:focus-visible,
@@ -193,7 +195,7 @@ select:focus-visible {
   min-height: 44px;
   padding: 0 0.9rem;
   color: var(--gold-light);
-  background: transparent;
+  background: rgba(255, 252, 244, 0.52);
   border: 1px solid var(--gold-border);
   border-radius: 5px;
   cursor: pointer;
@@ -207,11 +209,11 @@ select:focus-visible {
 .share-button:hover {
   background: var(--gold-light);
   transform: translateY(-1px);
-  box-shadow: 0 0 28px rgba(201, 168, 76, 0.2);
+  box-shadow: 0 10px 28px rgba(114, 88, 28, 0.14);
 }
 
 .share-button:hover {
-  color: var(--black);
+  color: var(--white);
 }
 
 .nav-toggle {
@@ -295,7 +297,7 @@ select:focus-visible {
 
 .eyebrow {
   margin: 0 0 0.8rem;
-  color: var(--gold-light);
+  color: var(--gold);
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -311,7 +313,7 @@ h4 {
   color: var(--white);
   font-family: "Playfair Display", serif;
   letter-spacing: -0.02em;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  text-shadow: none;
 }
 
 h1,
@@ -335,7 +337,7 @@ p {
 .section-heading p,
 .method p {
   max-width: 660px;
-  color: rgba(242, 237, 228, 0.7);
+  color: var(--muted);
   font-size: clamp(1rem, 2vw, 1.22rem);
   font-weight: 300;
   line-height: 1.55;
@@ -410,7 +412,7 @@ p {
   margin-bottom: 0.55rem;
   align-items: center;
   padding: 0.55rem 0.75rem;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 252, 244, 0.68);
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -482,7 +484,7 @@ p {
   align-content: center;
   padding: 0.85rem 0.95rem;
   color: var(--cream);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 252, 244, 0.72);
   border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
@@ -591,7 +593,7 @@ label {
   display: grid;
   gap: 0.45rem;
   min-width: 0;
-  color: rgba(242, 237, 228, 0.78);
+  color: rgba(39, 50, 44, 0.78);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -602,7 +604,7 @@ select {
   min-height: 48px;
   padding: 0.9rem 1rem;
   color: var(--cream);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.76);
   border: 1px solid var(--border);
   border-radius: 5px;
   font-size: 16px;
@@ -635,21 +637,21 @@ input[type="number"] {
 input:focus,
 select:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.16);
+  box-shadow: 0 0 0 3px rgba(185, 145, 46, 0.16);
   outline: 0;
 }
 
 .input-suffix {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.76);
   border: 1px solid var(--border);
   border-radius: 5px;
 }
 
 .input-suffix:focus-within {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.16);
+  box-shadow: 0 0 0 3px rgba(185, 145, 46, 0.16);
 }
 
 .input-suffix input {
@@ -789,13 +791,13 @@ select:focus {
   align-items: center;
   min-width: 0;
   padding: 0.76rem 0.85rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.55);
   border-bottom: 1px solid var(--border);
 }
 
 .comparison-table div:first-child {
   color: var(--gold-light);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(247, 241, 226, 0.95);
   font-size: 0.75rem;
 }
 
@@ -819,7 +821,7 @@ select:focus {
 
 .insight-box {
   padding: 0.95rem;
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.56);
   border: 1px solid var(--border-strong);
   border-radius: 8px;
 }
@@ -838,7 +840,7 @@ select:focus {
   max-height: 150px;
   margin: 0;
   padding-left: 1rem;
-  color: rgba(242, 237, 228, 0.72);
+  color: rgba(39, 50, 44, 0.72);
   font-size: 0.84rem;
   line-height: 1.45;
   overflow: auto;
@@ -1013,12 +1015,12 @@ select:focus {
 
 .series-marquee::before {
   left: var(--pad);
-  background: linear-gradient(90deg, var(--black), transparent);
+  background: linear-gradient(90deg, var(--page), transparent);
 }
 
 .series-marquee::after {
   right: var(--pad);
-  background: linear-gradient(270deg, var(--black), transparent);
+  background: linear-gradient(270deg, var(--page), transparent);
 }
 
 .calculator-shell > .series-marquee::before {
@@ -1150,7 +1152,7 @@ select:focus {
   gap: 0.35rem;
   margin: 0;
   padding: 0.75rem 0.85rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.58);
   border: 1px solid var(--border-strong);
   border-radius: 8px;
 }
@@ -1178,7 +1180,7 @@ select:focus {
   gap: 0.8rem;
   min-width: 0;
   padding: 0.9rem;
-  background: rgba(255, 255, 255, 0.028);
+  background: rgba(255, 255, 255, 0.5);
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -1265,7 +1267,7 @@ footer span:first-child {
 
 .seo-page p {
   max-width: 680px;
-  color: rgba(242, 237, 228, 0.72);
+  color: rgba(39, 50, 44, 0.72);
   line-height: 1.55;
 }
 
@@ -1399,7 +1401,7 @@ footer span:first-child {
     grid-template-columns: 1fr;
     gap: 1px;
     padding: 0.65rem 1rem 0.9rem;
-    background: rgba(8, 8, 8, 0.96);
+    background: rgba(255, 252, 244, 0.96);
     border-bottom: 1px solid var(--border);
     opacity: 0;
     pointer-events: none;
