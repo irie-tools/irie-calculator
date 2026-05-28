@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Irie Calculator | Everyday Auto, Home, Finance, Fuel & Shopping Calculators</title>
+    <title>Irie Calculator | EV, Solar, Backup & Energy Calculators</title>
     <meta
       name="description"
-      content="Irie Calculator helps people compare everyday money decisions with simple auto, home, finance, fuel, grocery, shopping, and travel calculators."
+      content="Irie Calculator helps people compare EV, gas, solar, backup battery, and home energy decisions with simple plain-English calculators."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#080808" />
     <meta property="og:title" content="Irie Calculator" />
-    <meta property="og:description" content="Simple calculators for lease vs finance, home payments, rent, debt payoff, fuel costs, groceries, unit prices, and trip totals." />
+    <meta property="og:description" content="Simple calculators for EV vs gas, Tesla leases, home solar, backup batteries, and energy costs." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,20 +28,14 @@
         "name": "Irie Calculator",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Any",
-        "description": "Everyday calculators for auto leases, home payments, rent, debt payoff, fuel costs, grocery budgets, shopping unit prices, and trip totals.",
+        "description": "Everyday calculators for EV leases, gas savings, home solar, backup batteries, and energy costs.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
-          "Lease vs finance calculator",
-          "Home payment calculator",
-          "Rent check calculator",
-          "Rent vs buy calculator",
-          "Debt payoff calculator",
-          "Loan payment calculator",
-          "Commute cost calculator",
-          "Road trip cost calculator",
-          "Grocery budget calculator",
-          "Unit price calculator",
-          "Trip total calculator"
+          "Tesla lease calculator",
+          "EV vs gas calculator",
+          "Home solar calculator",
+          "Backup battery calculator",
+          "Energy cost calculator"
         ]
       }
     </script>
@@ -55,10 +49,9 @@
       </a>
       <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
         <a href="#auto">Auto</a>
-        <a href="#home">Home</a>
-        <a href="#finance">Finance</a>
-        <a href="#fuel">Fuel</a>
-        <a href="#shopping">Shopping</a>
+        <a href="#home">Solar</a>
+        <a href="#finance">Backup</a>
+        <a href="#fuel">Energy</a>
       </nav>
       <div class="header-actions">
         <a class="header-cta" href="#auto">Auto</a>
@@ -96,38 +89,55 @@
         <div class="orb orb-three" aria-hidden="true"></div>
         <div class="section-heading">
           <p class="eyebrow">Auto Calculator</p>
-          <h1>Lease vs Finance</h1>
+          <h1>Find the Tesla lease that fits.</h1>
           <p>
-            Enter the quote. The calculator estimates monthly payment, total
-            cost, equity, mileage risk, and the 1.25% lease rule.
+            Start with Model Y or Cybertruck. The calculator compares payment,
+            cash due, miles, and lease score without making you decode the contract first.
           </p>
-          <div class="preset-bar" aria-label="Example deal presets">
-            <button class="preset-button" type="button" id="teslaPreset" data-tesla-preset="modelYRwd">
-              Load Model Y starter
-            </button>
-            <span>Use a Tesla starter, then replace it with your real checkout numbers. Taxes, credit, miles, and fees still decide the result.</span>
-          </div>
         </div>
-
-        <section class="series-marquee" id="series" aria-label="Calculator series">
-          <div class="marquee-track" aria-hidden="true">
-            <span>Lease vs Finance</span>
-            <span>Home Buying</span>
-            <span>Gas Cost</span>
-            <span>Debt Payoff</span>
-            <span>Grocery Budget</span>
-            <span>Rent vs Buy</span>
-            <span>Lease vs Finance</span>
-            <span>Home Buying</span>
-            <span>Gas Cost</span>
-            <span>Debt Payoff</span>
-            <span>Grocery Budget</span>
-            <span>Rent vs Buy</span>
-          </div>
-        </section>
 
         <div class="calculator-layout">
           <div class="calculator-stack">
+            <section class="tesla-finder" aria-label="Tesla lease finder">
+              <div class="tesla-finder-head">
+                <div>
+                  <p class="eyebrow">Tesla Finder</p>
+                  <h3>Pick a starting point.</h3>
+                </div>
+                <strong>May 2026 starters</strong>
+              </div>
+              <div class="tesla-option-grid">
+                <button class="tesla-option" type="button" data-tesla-preset="modelYRwd">
+                  <span>Model Y RWD</span>
+                  <strong>$459/mo</strong>
+                  <small>36 mo · 10k mi · $4,155 due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="modelYZeroDown">
+                  <span>Model Y RWD</span>
+                  <strong>$547/mo</strong>
+                  <small>36 mo · 10k mi · lower cash due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="modelY12k">
+                  <span>Model Y RWD</span>
+                  <strong>$481/mo</strong>
+                  <small>36 mo · 12k mi · $4,177 due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="cybertruckAwd">
+                  <span>Cybertruck AWD</span>
+                  <strong>$949/mo</strong>
+                  <small>36 mo · 10k mi · $6,644 due</small>
+                </button>
+              </div>
+              <p id="teslaFinderNote">
+                Pick one card. The result updates instantly. Then open the quote editor only if you want to change the real numbers.
+              </p>
+            </section>
+
+            <details class="quote-editor">
+              <summary>
+                <span>Edit quote numbers</span>
+                <small>Sticker, payment, cash due, miles, taxes, and finance comparison</small>
+              </summary>
             <form class="input-panel" id="calculatorForm">
               <div class="input-tabs" id="inputs" role="tablist" aria-label="Calculator input groups">
                 <button class="input-tab active" id="tab-deal" type="button" role="tab" aria-selected="true" aria-controls="panel-deal" data-panel="deal">Deal</button>
@@ -287,41 +297,6 @@
             </fieldset>
             </form>
 
-            <section class="tesla-finder" aria-label="Tesla lease finder">
-              <div class="tesla-finder-head">
-                <div>
-                  <p class="eyebrow">Tesla Finder</p>
-                  <h3>Model Y or Cybertruck?</h3>
-                </div>
-                <strong>May 2026 starters</strong>
-              </div>
-              <div class="tesla-option-grid">
-                <button class="tesla-option" type="button" data-tesla-preset="modelYRwd">
-                  <span>Model Y RWD</span>
-                  <strong>$459/mo</strong>
-                  <small>36 mo · 10k mi · $4,155 due</small>
-                </button>
-                <button class="tesla-option" type="button" data-tesla-preset="modelYZeroDown">
-                  <span>Model Y RWD</span>
-                  <strong>$547/mo</strong>
-                  <small>36 mo · 10k mi · lower cash due</small>
-                </button>
-                <button class="tesla-option" type="button" data-tesla-preset="modelY12k">
-                  <span>Model Y RWD</span>
-                  <strong>$481/mo</strong>
-                  <small>36 mo · 12k mi · $4,177 due</small>
-                </button>
-                <button class="tesla-option" type="button" data-tesla-preset="cybertruckAwd">
-                  <span>Cybertruck AWD</span>
-                  <strong>$949/mo</strong>
-                  <small>36 mo · 10k mi · $6,644 due</small>
-                </button>
-              </div>
-              <p id="teslaFinderNote">
-                Pick a starter to load the calculator. These are public offer examples, not a final quote.
-              </p>
-            </section>
-
             <section class="mini-calculator" aria-label="Gas cost calculator">
               <div>
                 <p class="eyebrow">Fuel Calculator</p>
@@ -349,6 +324,7 @@
                 <strong id="fuelCost">$0/mo</strong>
               </div>
             </section>
+            </details>
           </div>
 
           <aside class="results-panel" aria-live="polite">
@@ -377,6 +353,8 @@
               <strong id="autoMeaning">The calculator will compare the real cash cost of leasing versus buying.</strong>
             </div>
 
+            <details class="result-breakdown">
+              <summary>See cost breakdown</summary>
             <div class="comparison-table" role="table" aria-label="Lease versus finance comparison">
               <div role="row">
                 <span role="columnheader">Cost over lease term</span>
@@ -439,6 +417,7 @@
                 <strong id="leaseBuyout">$0</strong>
               </div>
             </div>
+            </details>
           </aside>
         </div>
       </section>
@@ -447,94 +426,103 @@
         <article class="category-calculator page-view" id="home" data-page="home" hidden>
           <div class="category-head">
             <div>
-              <p class="eyebrow">Home Calculator</p>
-              <h2>Home payment</h2>
+              <p class="eyebrow">Solar Calculator</p>
+              <h2>What solar could replace</h2>
             </div>
             <strong id="homeMonthly">$0/mo</strong>
           </div>
           <div class="category-form compact-form">
             <label>
-              Home price
-              <input type="number" inputmode="decimal" id="homePrice" value="385000" min="0" step="5000" />
+              Monthly electric bill
+              <input type="number" inputmode="decimal" id="homePrice" value="220" min="0" step="10" />
             </label>
             <label>
-              Down payment
+              Bill offset goal
               <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="homeDownPct" value="5" min="0" max="100" step="0.5" />
+                <input type="number" inputmode="decimal" id="homeDownPct" value="85" min="0" max="100" step="5" />
                 <span>%</span>
               </span>
             </label>
             <label>
-              Mortgage rate
+              Electric rate
               <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="homeRate" value="6.75" min="0" max="25" step="0.05" />
-                <span>%</span>
+                <input type="number" inputmode="decimal" id="homeRate" value="0.17" min="0" max="1" step="0.01" />
+                <span>/kWh</span>
               </span>
             </label>
             <label>
-              Term
+              Solar life
               <span class="input-suffix">
-                <input type="number" inputmode="numeric" id="homeTerm" value="30" min="1" max="40" step="1" />
+                <input type="number" inputmode="numeric" id="homeTerm" value="25" min="1" max="40" step="1" />
                 <span>yr</span>
               </span>
             </label>
             <label>
-              Property tax
+              Installed cost
               <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="homeTaxPct" value="1.1" min="0" max="8" step="0.05" />
-                <span>%</span>
+                <input type="number" inputmode="decimal" id="homeTaxPct" value="2.6" min="0" max="8" step="0.05" />
+                <span>/W</span>
               </span>
             </label>
             <label>
-              Insurance / HOA
-              <input type="number" inputmode="decimal" id="homeInsHoa" value="320" min="0" step="10" />
+              System size
+              <span class="input-suffix">
+                <input type="number" inputmode="decimal" id="homeInsHoa" value="9.5" min="0" step="0.5" />
+                <span>kW</span>
+              </span>
             </label>
           </div>
           <div class="category-results">
-            <div><span>Loan amount</span><strong id="homeLoan">$0</strong></div>
-            <div><span>Income guide</span><strong id="homeIncome">$0/mo</strong></div>
-            <div><span>Cash down</span><strong id="homeCash">$0</strong></div>
+            <div><span>System cost</span><strong id="homeLoan">$0</strong></div>
+            <div><span>Simple payback</span><strong id="homeIncome">0 yr</strong></div>
+            <div><span>Credit assumed</span><strong id="homeCash">$0</strong></div>
           </div>
-          <p class="meaning-card"><span>What this means</span><strong id="homeMeaning">This estimates the monthly housing payment before repairs and moving costs.</strong></p>
+          <p class="meaning-card"><span>What this means</span><strong id="homeMeaning">This estimates how much of your electric bill solar could replace.</strong></p>
           <div class="subtool-grid">
             <section class="subtool">
               <div class="subtool-head">
-                <h3>Rent check</h3>
+                <h3>Solar loan check</h3>
                 <strong id="rentMax">$0/mo</strong>
               </div>
               <div class="category-form compact-form">
                 <label>
-                  Monthly income
-                  <input type="number" inputmode="decimal" id="rentIncome" value="5200" min="0" step="100" />
+                  Amount financed
+                  <input type="number" inputmode="decimal" id="rentIncome" value="18000" min="0" step="500" />
                 </label>
                 <label>
-                  Monthly debt
-                  <input type="number" inputmode="decimal" id="rentDebt" value="450" min="0" step="25" />
+                  Solar loan APR
+                  <span class="input-suffix">
+                    <input type="number" inputmode="decimal" id="rentDebt" value="7.5" min="0" max="25" step="0.1" />
+                    <span>%</span>
+                  </span>
                 </label>
                 <label>
-                  Utilities
-                  <input type="number" inputmode="decimal" id="rentUtilities" value="225" min="0" step="25" />
+                  Loan length
+                  <span class="input-suffix">
+                    <input type="number" inputmode="decimal" id="rentUtilities" value="15" min="1" max="30" step="1" />
+                    <span>yr</span>
+                  </span>
                 </label>
               </div>
               <div class="category-results">
-                <div><span>Safe rent</span><strong id="rentSafe">$0/mo</strong></div>
-                <div><span>After bills</span><strong id="rentLeft">$0/mo</strong></div>
-                <div><span>Move-in cash</span><strong id="rentMoveIn">$0</strong></div>
+                <div><span>Payment</span><strong id="rentSafe">$0/mo</strong></div>
+                <div><span>Bill gap</span><strong id="rentLeft">$0/mo</strong></div>
+                <div><span>Total interest</span><strong id="rentMoveIn">$0</strong></div>
               </div>
             </section>
 
             <section class="subtool">
               <div class="subtool-head">
-                <h3>Rent vs buy</h3>
+                <h3>Utility rate creep</h3>
                 <strong id="rentBuyWinner">Ready</strong>
               </div>
               <div class="category-form compact-form">
                 <label>
-                  Monthly rent
-                  <input type="number" inputmode="decimal" id="rentMonthly" value="2100" min="0" step="50" />
+                  Current bill
+                  <input type="number" inputmode="decimal" id="rentMonthly" value="220" min="0" step="10" />
                 </label>
                 <label>
-                  Years staying
+                  Years
                   <select id="rentBuyYears">
                     <option value="3">3</option>
                     <option value="5" selected>5</option>
@@ -543,7 +531,7 @@
                   </select>
                 </label>
                 <label>
-                  Rent increase
+                  Utility increase
                   <span class="input-suffix">
                     <input type="number" inputmode="decimal" id="rentIncrease" value="4" min="0" max="20" step="0.5" />
                     <span>%/yr</span>
@@ -551,9 +539,9 @@
                 </label>
               </div>
               <div class="category-results">
-                <div><span>Rent total</span><strong id="rentTotal">$0</strong></div>
-                <div><span>Buy cash cost</span><strong id="buyTotal">$0</strong></div>
-                <div><span>Gap</span><strong id="rentBuyGap">$0</strong></div>
+                <div><span>No-solar total</span><strong id="rentTotal">$0</strong></div>
+                <div><span>Solar offset</span><strong id="buyTotal">$0</strong></div>
+                <div><span>Potential saved</span><strong id="rentBuyGap">$0</strong></div>
               </div>
             </section>
           </div>
@@ -562,62 +550,65 @@
         <article class="category-calculator page-view" id="finance" data-page="finance" hidden>
           <div class="category-head">
             <div>
-              <p class="eyebrow">Finance Calculator</p>
-              <h2>Debt payoff</h2>
+              <p class="eyebrow">Backup Calculator</p>
+              <h2>Keep the essentials on</h2>
             </div>
-            <strong id="debtMonths">0 mo</strong>
+            <strong id="debtMonths">0 hr</strong>
           </div>
           <div class="category-form debt-form">
             <label>
-              Card balance
-              <input type="number" inputmode="decimal" id="debtOneBalance" value="4200" min="0" step="100" />
+              Fridge / freezer
+              <input type="number" inputmode="decimal" id="debtOneBalance" value="180" min="0" step="10" />
             </label>
             <label>
-              Card APR
+              Internet + lights
               <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="debtOneApr" value="24.9" min="0" max="60" step="0.1" />
+                <input type="number" inputmode="decimal" id="debtOneApr" value="120" min="0" max="5000" step="10" />
+                <span>W</span>
+              </span>
+            </label>
+            <label>
+              Other essentials
+              <input type="number" inputmode="decimal" id="debtOneMin" value="200" min="0" step="10" />
+            </label>
+            <label>
+              Battery size
+              <span class="input-suffix">
+                <input type="number" inputmode="decimal" id="debtTwoBalance" value="13.5" min="0" step="0.5" />
+                <span>kWh</span>
+              </span>
+            </label>
+            <label>
+              Usable battery
+              <span class="input-suffix">
+                <input type="number" inputmode="decimal" id="debtTwoApr" value="90" min="1" max="100" step="1" />
                 <span>%</span>
               </span>
             </label>
             <label>
-              Card min
-              <input type="number" inputmode="decimal" id="debtOneMin" value="125" min="0" step="5" />
-            </label>
-            <label>
-              Loan balance
-              <input type="number" inputmode="decimal" id="debtTwoBalance" value="7800" min="0" step="100" />
-            </label>
-            <label>
-              Loan APR
-              <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="debtTwoApr" value="12.5" min="0" max="60" step="0.1" />
-                <span>%</span>
-              </span>
-            </label>
-            <label>
-              Extra payoff
-              <input type="number" inputmode="decimal" id="debtExtra" value="250" min="0" step="25" />
+              Hours wanted
+              <input type="number" inputmode="decimal" id="debtExtra" value="24" min="1" step="1" />
             </label>
           </div>
           <div class="category-results">
-            <div><span>Avalanche interest</span><strong id="debtInterest">$0</strong></div>
-            <div><span>First target</span><strong id="debtTarget">Ready</strong></div>
-            <div><span>Snowball gap</span><strong id="debtGap">$0</strong></div>
+            <div><span>Usable storage</span><strong id="debtInterest">0 kWh</strong></div>
+            <div><span>Essential load</span><strong id="debtTarget">0 W</strong></div>
+            <div><span>Extra needed</span><strong id="debtGap">0 kWh</strong></div>
           </div>
-          <p class="meaning-card"><span>What this means</span><strong id="financeMeaning">Extra payments go to the highest-rate debt first to save interest.</strong></p>
+          <p class="meaning-card"><span>What this means</span><strong id="financeMeaning">This estimates how long a small battery can keep basic loads running.</strong></p>
           <div class="subtool-grid">
             <section class="subtool">
               <div class="subtool-head">
-                <h3>Loan payment</h3>
+                <h3>Battery budget</h3>
                 <strong id="simpleLoanPayment">$0/mo</strong>
               </div>
               <div class="category-form compact-form">
                 <label>
-                  Loan amount
+                  Installed cost
                   <input type="number" inputmode="decimal" id="simpleLoanAmount" value="15000" min="0" step="500" />
                 </label>
                 <label>
-                  Interest rate
+                  Finance APR
                   <span class="input-suffix">
                     <input type="number" inputmode="decimal" id="simpleLoanRate" value="8.5" min="0" max="40" step="0.1" />
                     <span>%</span>
@@ -637,37 +628,37 @@
               <div class="category-results">
                 <div><span>Total paid</span><strong id="simpleLoanTotal">$0</strong></div>
                 <div><span>Interest</span><strong id="simpleLoanInterest">$0</strong></div>
-                <div><span>Payoff date</span><strong id="simpleLoanDate">Ready</strong></div>
+                <div><span>Paid off</span><strong id="simpleLoanDate">Ready</strong></div>
               </div>
             </section>
 
             <section class="subtool">
               <div class="subtool-head">
-                <h3>Emergency fund</h3>
+                <h3>Outage plan</h3>
                 <strong id="emergencyGoal">$0</strong>
               </div>
               <div class="category-form compact-form">
                 <label>
-                  Monthly bills
-                  <input type="number" inputmode="decimal" id="emergencyBills" value="3200" min="0" step="100" />
+                  Critical load
+                  <input type="number" inputmode="decimal" id="emergencyBills" value="500" min="0" step="25" />
                 </label>
                 <label>
-                  Months covered
+                  Hours wanted
                   <select id="emergencyMonths">
-                    <option value="3" selected>3</option>
-                    <option value="4">4</option>
-                    <option value="6">6</option>
-                    <option value="9">9</option>
+                    <option value="8">8</option>
+                    <option value="12">12</option>
+                    <option value="24" selected>24</option>
+                    <option value="48">48</option>
                   </select>
                 </label>
                 <label>
-                  Saved now
-                  <input type="number" inputmode="decimal" id="emergencySaved" value="2500" min="0" step="100" />
+                  Battery already planned
+                  <input type="number" inputmode="decimal" id="emergencySaved" value="13.5" min="0" step="0.5" />
                 </label>
               </div>
               <div class="category-results">
-                <div><span>Still needed</span><strong id="emergencyGap">$0</strong></div>
-                <div><span>$250/mo pace</span><strong id="emergencyPace">0 mo</strong></div>
+                <div><span>kWh needed</span><strong id="emergencyGap">0 kWh</strong></div>
+                <div><span>Current covers</span><strong id="emergencyPace">0 hr</strong></div>
                 <div><span>Status</span><strong id="emergencyStatus">Ready</strong></div>
               </div>
             </section>
@@ -677,50 +668,53 @@
         <article class="category-calculator page-view" id="fuel" data-page="fuel" hidden>
           <div class="category-head">
             <div>
-              <p class="eyebrow">Fuel Calculator</p>
-              <h2>Commute cost</h2>
+              <p class="eyebrow">Energy Calculator</p>
+              <h2>EV vs gas cost</h2>
             </div>
             <strong id="commuteMonthly">$0/mo</strong>
           </div>
           <div class="category-form compact-form">
             <label>
-              Round-trip miles
-              <input type="number" inputmode="decimal" id="commuteMiles" value="38" min="0" step="1" />
+              Miles / month
+              <input type="number" inputmode="decimal" id="commuteMiles" value="1000" min="0" step="50" />
             </label>
             <label>
-              Days / month
-              <input type="number" inputmode="numeric" id="commuteDays" value="22" min="0" step="1" />
-            </label>
-            <label>
-              MPG
-              <input type="number" inputmode="decimal" id="commuteMpg" value="28" min="1" step="1" />
+              Gas car MPG
+              <input type="number" inputmode="numeric" id="commuteDays" value="28" min="1" step="1" />
             </label>
             <label>
               Gas price
               <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="commuteGas" value="3.65" min="0" step="0.05" />
+                <input type="number" inputmode="decimal" id="commuteMpg" value="3.65" min="0" step="0.05" />
                 <span>/gal</span>
               </span>
             </label>
             <label>
-              Parking / tolls
-              <input type="number" inputmode="decimal" id="commuteFees" value="65" min="0" step="5" />
+              Electric rate
+              <span class="input-suffix">
+                <input type="number" inputmode="decimal" id="commuteGas" value="0.17" min="0" step="0.01" />
+                <span>/kWh</span>
+              </span>
             </label>
             <label>
-              Better MPG
-              <input type="number" inputmode="decimal" id="commuteBetterMpg" value="38" min="1" step="1" />
+              EV efficiency
+              <input type="number" inputmode="decimal" id="commuteFees" value="3.4" min="1" step="0.1" />
+            </label>
+            <label>
+              Home charging %
+              <input type="number" inputmode="decimal" id="commuteBetterMpg" value="85" min="0" max="100" step="5" />
             </label>
           </div>
           <div class="category-results">
-            <div><span>Annual cost</span><strong id="commuteAnnual">$0</strong></div>
-            <div><span>Cost / mile</span><strong id="commutePerMile">$0.00</strong></div>
-            <div><span>MPG savings</span><strong id="commuteSavings">$0/mo</strong></div>
+            <div><span>Gas cost</span><strong id="commuteAnnual">$0/mo</strong></div>
+            <div><span>EV cost / mile</span><strong id="commutePerMile">$0.00</strong></div>
+            <div><span>EV saves</span><strong id="commuteSavings">$0/mo</strong></div>
           </div>
-          <p class="meaning-card"><span>What this means</span><strong id="fuelMeaning">This is the fuel and toll cost of getting to work each month.</strong></p>
+          <p class="meaning-card"><span>What this means</span><strong id="fuelMeaning">This compares charging at home against buying gas for the same miles.</strong></p>
           <div class="subtool-grid">
             <section class="subtool">
               <div class="subtool-head">
-                <h3>Road trip</h3>
+                <h3>Road trip energy</h3>
                 <strong id="roadTripTotal">$0</strong>
               </div>
               <div class="category-form compact-form">
@@ -729,172 +723,33 @@
                   <input type="number" inputmode="decimal" id="roadTripMiles" value="650" min="0" step="25" />
                 </label>
                 <label>
-                  MPG
-                  <input type="number" inputmode="decimal" id="roadTripMpg" value="28" min="1" step="1" />
+                  EV miles / kWh
+                  <input type="number" inputmode="decimal" id="roadTripMpg" value="3.1" min="1" step="0.1" />
                 </label>
                 <label>
-                  Gas price
+                  Fast charge price
                   <span class="input-suffix">
-                    <input type="number" inputmode="decimal" id="roadTripGas" value="3.65" min="0" step="0.05" />
-                    <span>/gal</span>
+                    <input type="number" inputmode="decimal" id="roadTripGas" value="0.42" min="0" step="0.01" />
+                    <span>/kWh</span>
                   </span>
                 </label>
                 <label>
-                  Tolls / parking
-                  <input type="number" inputmode="decimal" id="roadTripFees" value="45" min="0" step="5" />
+                  Charging stops
+                  <input type="number" inputmode="decimal" id="roadTripFees" value="3" min="0" step="1" />
                 </label>
                 <label>
-                  Nights away
-                  <input type="number" inputmode="numeric" id="roadTripNights" value="2" min="0" step="1" />
+                  Minutes / stop
+                  <input type="number" inputmode="numeric" id="roadTripNights" value="25" min="0" step="5" />
                 </label>
                 <label>
-                  Hotel / night
-                  <input type="number" inputmode="decimal" id="roadTripHotel" value="140" min="0" step="10" />
+                  Gas comparison MPG
+                  <input type="number" inputmode="decimal" id="roadTripHotel" value="28" min="1" step="1" />
                 </label>
               </div>
               <div class="category-results">
-                <div><span>Gas cost</span><strong id="roadTripFuel">$0</strong></div>
-                <div><span>Stay cost</span><strong id="roadTripStay">$0</strong></div>
-                <div><span>Cost / mile</span><strong id="roadTripPerMile">$0.00</strong></div>
-              </div>
-            </section>
-          </div>
-        </article>
-
-        <article class="category-calculator page-view" id="shopping" data-page="shopping" hidden>
-          <div class="category-head">
-            <div>
-              <p class="eyebrow">Shopping Calculator</p>
-              <h2>Best unit price</h2>
-            </div>
-            <strong id="shoppingWinner">Ready</strong>
-          </div>
-          <div class="category-form compact-form">
-            <label>
-              Option A price
-              <input type="number" inputmode="decimal" id="shopAPrice" value="12.99" min="0" step="0.01" />
-            </label>
-            <label>
-              Option A units
-              <input type="number" inputmode="decimal" id="shopAUnits" value="24" min="0.01" step="0.01" />
-            </label>
-            <label>
-              Option B price
-              <input type="number" inputmode="decimal" id="shopBPrice" value="19.99" min="0" step="0.01" />
-            </label>
-            <label>
-              Option B units
-              <input type="number" inputmode="decimal" id="shopBUnits" value="40" min="0.01" step="0.01" />
-            </label>
-            <label>
-              Coupon / sale
-              <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="shopCoupon" value="10" min="0" max="100" step="1" />
-                <span>%</span>
-              </span>
-            </label>
-            <label>
-              Sales tax
-              <span class="input-suffix">
-                <input type="number" inputmode="decimal" id="shopTax" value="6.5" min="0" max="15" step="0.1" />
-                <span>%</span>
-              </span>
-            </label>
-          </div>
-          <div class="category-results">
-            <div><span>A unit price</span><strong id="shopAUnit">$0.00</strong></div>
-            <div><span>B unit price</span><strong id="shopBUnit">$0.00</strong></div>
-            <div><span>Savings</span><strong id="shopSavings">$0.00</strong></div>
-          </div>
-          <p class="meaning-card"><span>What this means</span><strong id="shoppingMeaning">The lower unit price is usually the better grocery buy.</strong></p>
-          <div class="subtool-grid">
-            <section class="subtool">
-              <div class="subtool-head">
-                <h3>Grocery budget</h3>
-                <strong id="groceryMonthly">$0/mo</strong>
-              </div>
-              <div class="category-form compact-form">
-                <label>
-                  People
-                  <select id="groceryPeople">
-                    <option value="1">1</option>
-                    <option value="2" selected>2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5+</option>
-                  </select>
-                </label>
-                <label>
-                  Trips / week
-                  <input type="number" inputmode="decimal" id="groceryTrips" value="1.5" min="0" step="0.5" />
-                </label>
-                <label>
-                  Average basket
-                  <input type="number" inputmode="decimal" id="groceryBasket" value="115" min="0" step="5" />
-                </label>
-                <label>
-                  Coupon savings
-                  <span class="input-suffix">
-                    <input type="number" inputmode="decimal" id="groceryCoupon" value="8" min="0" max="80" step="1" />
-                    <span>%</span>
-                  </span>
-                </label>
-                <label>
-                  Meals out replaced
-                  <input type="number" inputmode="decimal" id="mealsReplaced" value="4" min="0" step="1" />
-                </label>
-                <label>
-                  Meal-out cost
-                  <input type="number" inputmode="decimal" id="mealOutCost" value="16" min="0" step="1" />
-                </label>
-              </div>
-              <div class="category-results">
-                <div><span>Per person</span><strong id="groceryPerPerson">$0/mo</strong></div>
-                <div><span>Coupon saves</span><strong id="grocerySaved">$0/mo</strong></div>
-                <div><span>Eating-in saves</span><strong id="mealSavings">$0/mo</strong></div>
-              </div>
-            </section>
-
-            <section class="subtool">
-              <div class="subtool-head">
-                <h3>Trip total</h3>
-                <strong id="tripTotal">$0</strong>
-              </div>
-              <div class="category-form compact-form">
-                <label>
-                  Flight / person
-                  <input type="number" inputmode="decimal" id="tripFlight" value="325" min="0" step="25" />
-                </label>
-                <label>
-                  Travelers
-                  <select id="tripTravelers">
-                    <option value="1">1</option>
-                    <option value="2" selected>2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                  </select>
-                </label>
-                <label>
-                  Bags / seats
-                  <input type="number" inputmode="decimal" id="tripAirFees" value="160" min="0" step="10" />
-                </label>
-                <label>
-                  Nights
-                  <input type="number" inputmode="numeric" id="tripNights" value="3" min="0" step="1" />
-                </label>
-                <label>
-                  Hotel / night
-                  <input type="number" inputmode="decimal" id="tripHotel" value="185" min="0" step="10" />
-                </label>
-                <label>
-                  Food / day
-                  <input type="number" inputmode="decimal" id="tripFood" value="95" min="0" step="5" />
-                </label>
-              </div>
-              <div class="category-results">
-                <div><span>Air total</span><strong id="tripAirTotal">$0</strong></div>
-                <div><span>Stay + food</span><strong id="tripStayFood">$0</strong></div>
-                <div><span>Daily average</span><strong id="tripDaily">$0/day</strong></div>
+                <div><span>EV energy</span><strong id="roadTripFuel">$0</strong></div>
+                <div><span>Stop time</span><strong id="roadTripStay">0 min</strong></div>
+                <div><span>Gas would be</span><strong id="roadTripPerMile">$0</strong></div>
               </div>
             </section>
           </div>
@@ -908,16 +763,14 @@
 
       <nav class="seo-links" aria-label="Calculator guides">
         <a href="./lease-vs-finance.html">Lease vs finance guide</a>
-        <a href="./home-calculators.html">Home calculator guide</a>
-        <a href="./debt-payoff-calculator.html">Debt payoff guide</a>
+        <a href="./home-calculators.html">Solar calculator guide</a>
         <a href="./fuel-cost-calculator.html">Fuel cost guide</a>
-        <a href="./grocery-budget-calculator.html">Grocery budget guide</a>
       </nav>
 
       <section class="method" id="method" hidden>
         <div>
           <p class="eyebrow">Method</p>
-          <h2>Built for transparent shopping.</h2>
+          <h2>Built for transparent energy choices.</h2>
         </div>
         <p>
           The lease estimate uses capitalized cost, residual value, money factor,

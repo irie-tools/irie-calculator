@@ -468,6 +468,70 @@ p {
   gap: 0.85rem;
 }
 
+.quote-editor,
+.result-breakdown {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quote-editor > summary,
+.result-breakdown > summary {
+  display: grid;
+  gap: 0.25rem;
+  min-height: 52px;
+  align-content: center;
+  padding: 0.85rem 0.95rem;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.quote-editor > summary::-webkit-details-marker,
+.result-breakdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.quote-editor > summary::after,
+.result-breakdown > summary::after {
+  content: "+";
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  color: var(--gold-light);
+  font-size: 1.25rem;
+}
+
+.quote-editor[open] > summary::after,
+.result-breakdown[open] > summary::after {
+  content: "-";
+}
+
+.quote-editor > summary span,
+.result-breakdown > summary {
+  letter-spacing: 0.02em;
+}
+
+.quote-editor > summary small {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.quote-editor[open] .input-panel,
+.quote-editor[open] .mini-calculator,
+.result-breakdown[open] .comparison-table,
+.result-breakdown[open] .insight-box,
+.result-breakdown[open] .score-strip {
+  margin-top: 0.75rem;
+}
+
 .input-panel {
   display: grid;
   gap: 1px;
