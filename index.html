@@ -102,10 +102,10 @@
             cost, equity, mileage risk, and the 1.25% lease rule.
           </p>
           <div class="preset-bar" aria-label="Example deal presets">
-            <button class="preset-button" type="button" id="teslaPreset">
-              Load $299 Model 3 Example
+            <button class="preset-button" type="button" id="teslaPreset" data-tesla-preset="modelYRwd">
+              Load Model Y starter
             </button>
-            <span>Real formulas. Your quote controls the result. Taxes, fees, credit, mileage, and resale assumptions still matter.</span>
+            <span>Use a Tesla starter, then replace it with your real checkout numbers. Taxes, credit, miles, and fees still decide the result.</span>
           </div>
         </div>
 
@@ -286,6 +286,41 @@
               </label>
             </fieldset>
             </form>
+
+            <section class="tesla-finder" aria-label="Tesla lease finder">
+              <div class="tesla-finder-head">
+                <div>
+                  <p class="eyebrow">Tesla Finder</p>
+                  <h3>Model Y or Cybertruck?</h3>
+                </div>
+                <strong>May 2026 starters</strong>
+              </div>
+              <div class="tesla-option-grid">
+                <button class="tesla-option" type="button" data-tesla-preset="modelYRwd">
+                  <span>Model Y RWD</span>
+                  <strong>$459/mo</strong>
+                  <small>36 mo · 10k mi · $4,155 due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="modelYZeroDown">
+                  <span>Model Y RWD</span>
+                  <strong>$547/mo</strong>
+                  <small>36 mo · 10k mi · lower cash due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="modelY12k">
+                  <span>Model Y RWD</span>
+                  <strong>$481/mo</strong>
+                  <small>36 mo · 12k mi · $4,177 due</small>
+                </button>
+                <button class="tesla-option" type="button" data-tesla-preset="cybertruckAwd">
+                  <span>Cybertruck AWD</span>
+                  <strong>$949/mo</strong>
+                  <small>36 mo · 10k mi · $6,644 due</small>
+                </button>
+              </div>
+              <p id="teslaFinderNote">
+                Pick a starter to load the calculator. These are public offer examples, not a final quote.
+              </p>
+            </section>
 
             <section class="mini-calculator" aria-label="Gas cost calculator">
               <div>

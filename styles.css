@@ -801,6 +801,84 @@ select:focus {
   padding: 0.95rem;
 }
 
+.tesla-finder {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tesla-finder-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tesla-finder-head .eyebrow {
+  margin-bottom: 0.2rem;
+}
+
+.tesla-finder-head h3 {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.tesla-finder-head > strong {
+  color: var(--success);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.tesla-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tesla-option {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 112px;
+  padding: 0.85rem;
+  color: var(--cream);
+  text-align: left;
+  background: var(--surface-soft);
+  border: 0;
+  cursor: pointer;
+}
+
+.tesla-option:hover,
+.tesla-option:focus-visible {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.tesla-option span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tesla-option strong {
+  color: var(--white);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+}
+
+.tesla-option small,
+.tesla-finder p {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.tesla-finder p {
+  margin: 0;
+}
+
 .mini-calculator .eyebrow {
   margin-bottom: 0.25rem;
   font-size: 0.68rem;
@@ -1327,6 +1405,18 @@ footer span:first-child {
   .debt-form,
   .category-results,
   .subtool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tesla-finder-head {
+    display: grid;
+  }
+
+  .tesla-finder-head > strong {
+    text-align: left;
+  }
+
+  .tesla-option-grid {
     grid-template-columns: 1fr;
   }
 

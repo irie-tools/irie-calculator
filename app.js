@@ -1,5 +1,7 @@
 const form = document.querySelector("#calculatorForm");
 const teslaPreset = document.querySelector("#teslaPreset");
+const teslaPresetButtons = Array.from(document.querySelectorAll("[data-tesla-preset]"));
+const teslaFinderNote = document.querySelector("#teslaFinderNote");
 const siteHeader = document.querySelector(".site-header");
 const navToggle = document.querySelector(".nav-toggle");
 const primaryNav = document.querySelector("#primaryNav");
@@ -182,6 +184,117 @@ const pct = (value, digits = 1) => `${value.toFixed(digits)}%`;
 const setField = (id, nextValue) => {
   const field = shareableFields[id];
   if (field) field.value = nextValue;
+};
+
+const teslaPresets = {
+  modelYRwd: {
+    label: "Model Y RWD starter",
+    note: "Loaded Model Y RWD: $459/mo, 36 months, 10k miles, and $4,155 due at delivery before taxes and local fees. Replace these with your Tesla checkout numbers.",
+    fields: {
+      msrp: 41630,
+      price: 41630,
+      taxRate: 6.5,
+      fees: 696,
+      leaseTerm: 36,
+      residualPct: 60,
+      moneyFactor: 0.0016,
+      quotedLeasePayment: 459,
+      leaseIncentives: 0,
+      leaseDown: 3000,
+      acquisitionFee: 695,
+      dispositionFee: 395,
+      financeTerm: 72,
+      apr: 0,
+      financeIncentives: 0,
+      financeDown: 3000,
+      resalePct: 55,
+      annualMiles: 10000,
+      allowedMiles: 10000,
+      overageRate: 0.25,
+      maintenance: 15,
+    },
+  },
+  modelYZeroDown: {
+    label: "Model Y lower cash starter",
+    note: "Loaded Model Y RWD lower-cash structure: $547/mo for 36 months and 10k miles. Good for seeing whether keeping cash in your pocket is worth the higher payment.",
+    fields: {
+      msrp: 41630,
+      price: 41630,
+      taxRate: 6.5,
+      fees: 696,
+      leaseTerm: 36,
+      residualPct: 60,
+      moneyFactor: 0.0016,
+      quotedLeasePayment: 547,
+      leaseIncentives: 0,
+      leaseDown: 0,
+      acquisitionFee: 695,
+      dispositionFee: 395,
+      financeTerm: 72,
+      apr: 0,
+      financeIncentives: 0,
+      financeDown: 0,
+      resalePct: 55,
+      annualMiles: 10000,
+      allowedMiles: 10000,
+      overageRate: 0.25,
+      maintenance: 15,
+    },
+  },
+  modelY12k: {
+    label: "Model Y 12k-mile starter",
+    note: "Loaded Model Y RWD 12k-mile structure: $481/mo, 36 months, and $4,177 due at delivery before taxes and local fees. Use this if your real driving is closer to 12k miles a year.",
+    fields: {
+      msrp: 41630,
+      price: 41630,
+      taxRate: 6.5,
+      fees: 696,
+      leaseTerm: 36,
+      residualPct: 58,
+      moneyFactor: 0.0016,
+      quotedLeasePayment: 481,
+      leaseIncentives: 0,
+      leaseDown: 3000,
+      acquisitionFee: 695,
+      dispositionFee: 395,
+      financeTerm: 72,
+      apr: 0,
+      financeIncentives: 0,
+      financeDown: 3000,
+      resalePct: 54,
+      annualMiles: 12000,
+      allowedMiles: 12000,
+      overageRate: 0.25,
+      maintenance: 15,
+    },
+  },
+  cybertruckAwd: {
+    label: "Cybertruck AWD starter",
+    note: "Loaded Cybertruck Premium AWD: $949/mo, 36 months, 10k miles, and $6,644 due at signing before taxes and local fees. This is much more expensive per month than Model Y.",
+    fields: {
+      msrp: 82235,
+      price: 82235,
+      taxRate: 6.5,
+      fees: 695,
+      leaseTerm: 36,
+      residualPct: 55,
+      moneyFactor: 0.0022,
+      quotedLeasePayment: 949,
+      leaseIncentives: 0,
+      leaseDown: 5000,
+      acquisitionFee: 695,
+      dispositionFee: 395,
+      financeTerm: 72,
+      apr: 5.21,
+      financeIncentives: 0,
+      financeDown: 5000,
+      resalePct: 50,
+      annualMiles: 10000,
+      allowedMiles: 10000,
+      overageRate: 0.25,
+      maintenance: 35,
+    },
+  },
 };
 
 const regionalDefaults = {
@@ -669,38 +782,15 @@ function calculateEveryday() {
   output.tripDaily.textContent = `${money.format(tripTotal / Math.max(1, everydayValue("tripNights")))}/day`;
 }
 
-function loadTeslaPreset() {
-  const preset = {
-    msrp: 38630,
-    price: 38630,
-    taxRate: 6.5,
-    fees: 950,
-    leaseTerm: 36,
-    residualPct: 69.3,
-    moneyFactor: 0.0012,
-    quotedLeasePayment: 299,
-    leaseIncentives: 0,
-    leaseDown: 3000,
-    acquisitionFee: 695,
-    dispositionFee: 395,
-    financeTerm: 72,
-    apr: 5.99,
-    financeIncentives: 0,
-    financeDown: 3000,
-    resalePct: 55,
-    annualMiles: 10000,
-    allowedMiles: 10000,
-    overageRate: 0.25,
-    maintenance: 15,
-  };
+function loadTeslaPreset(key = "modelYRwd") {
+  const preset = teslaPresets[key] || teslaPresets.modelYRwd;
 
-  Object.entries(preset).forEach(([id, nextValue]) => {
-    fields[id].value = nextValue;
-  });
+  Object.entries(preset.fields).forEach(([id, nextValue]) => setField(id, nextValue));
 
   calculate();
   window.location.hash = "auto";
   showPage("auto");
+  if (teslaFinderNote) teslaFinderNote.textContent = preset.note;
 }
 
 function setMenuOpen(isOpen) {
@@ -722,7 +812,9 @@ shareButtons.forEach((button) => {
   button.addEventListener("click", shareCurrentSetup);
 });
 applyZipDefaults.addEventListener("click", applyRegionalDefaults);
-teslaPreset.addEventListener("click", loadTeslaPreset);
+teslaPresetButtons.forEach((button) => {
+  button.addEventListener("click", () => loadTeslaPreset(button.dataset.teslaPreset));
+});
 inputTabs.forEach((tab) => {
   tab.addEventListener("click", () => showInputPanel(tab.dataset.panel));
 });
