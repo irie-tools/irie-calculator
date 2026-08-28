@@ -1,15 +1,21 @@
 # Irie Calculator
 
+> Hostinger migration staging for `calculator.iriecommerce.com` passed on
+> August 28, 2026. DigitalOcean still serves that hostname pending the
+> Cloudflare switch. The separate Vercel deployment remains available. See
+> [`MIGRATION.md`](MIGRATION.md) for source mapping, rollback, and untouched
+> local work.
+
 Irie Calculator is a static calculator site for everyday money decisions. It is built as plain HTML, CSS, and JavaScript so agents can understand and change it quickly without a framework build step.
 
-Production site: https://irie-calculator.vercel.app  
-GitHub repo: https://github.com/corey470/irie-calculator  
+Production site: https://irie-calculator.vercel.app
+GitHub repo: https://github.com/irie-tools/irie-calculator
 Local workspace: `/Users/irieagent/Documents/Calulators`
 
 ## Ownership And Connections
 
 GitHub:
-- Owner/repo: `corey470/irie-calculator`
+- Owner/repo: `irie-tools/irie-calculator` (`corey470/irie-calculator` redirects here)
 - Default branch: `main`
 - Remote: `https://github.com/corey470/irie-calculator.git`
 - Visibility: public
