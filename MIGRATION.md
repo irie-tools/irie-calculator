@@ -6,8 +6,9 @@ this cutover.
 
 ## Status
 
-Hostinger staging passed source, route, browser, backup, and restore checks.
-DigitalOcean still serves `calculator.iriecommerce.com`.
+Hostinger serves `calculator.iriecommerce.com` in production. The Hostinger
+origin passed source, route, browser, backup, restore, and public checks. The
+DigitalOcean service is inactive, disabled, and rollback-only.
 
 | Item | Value |
 | --- | --- |
@@ -66,40 +67,50 @@ DigitalOcean and Hostinger returned identical bodies:
 | `/lease-vs-finance` | 200 | `6426802757f5e6a2698b47b4dea9857fcf5947968aefbc509ed928a3fe36a06e` |
 | `/app.js` | 200 | `024b055f7d97240c038af441e43602453b9e52bc56aaa0b169771ea514a4952d` |
 
+The final public and Hostinger homepage body SHA-256 is
+`4c05a8f97b0eb22b7244d14fa270006247a29f50644fa625b13750882dbb7bfc`.
 The public and origin homepage visible-text SHA-256 is
 `4423366ef908161297d498a1ba0c59820a540bb77c2bfa643401293d4610e3a7`.
 A browser rendered the same title, `Lease vs Finance` heading, 12 links, and
 calculator defaults from the public site and Hostinger. The Hostinger service
 has zero restarts.
 
-## Serialized cutover packet
+## Production routing and cutover evidence
 
 - Cloudflare account: `a5a356e9df34c3f29bfb7f4de25ab3de`
 - Zone: `iriecommerce.com`, ID `50cfb66d2460a0c580a6ccbb04103667`
 - DNS record: `56ab2de2da859a62212cf00ddc27e61e`
 - DigitalOcean tunnel: `cac7e807-97ae-4654-8d1b-f02e6a36c428`, snapshot version 92
-- Hostinger tunnel: `3eee3270-f3d9-490d-9583-b8cc7f1b790d`, snapshot version 36
+- Hostinger tunnel: `3eee3270-f3d9-490d-9583-b8cc7f1b790d`, advanced from version 36 to 37 for this cutover
 
-Insert this rule before the Hostinger catch-all:
+The Hostinger tunnel contains this rule before its catch-all:
 
 ```yaml
 - hostname: calculator.iriecommerce.com
   service: http://localhost:4180
 ```
 
-Fetch the fresh Hostinger tunnel version before publishing. Update record
-`56ab2de2da859a62212cf00ddc27e61e` to the proxied CNAME
-`3eee3270-f3d9-490d-9583-b8cc7f1b790d.cfargotunnel.com`, TTL auto. Verify the
-three paths above and the calculator interaction, then stop DigitalOcean:
+Record `56ab2de2da859a62212cf00ddc27e61e` now points to the proxied Hostinger
+CNAME `3eee3270-f3d9-490d-9583-b8cc7f1b790d.cfargotunnel.com`, TTL auto.
+Cloudflare evidence is retained at:
+
+```text
+/opt/irie/backups/cloudflare/calculator-cutover-20260828T181625Z
+```
+
+The controller received ten consecutive `200` responses for the homepage and
+clean route before stopping DigitalOcean, then five consecutive homepage
+responses after the stop. The controller stopped and disabled DigitalOcean
+with:
 
 ```bash
-ssh irie-ops-ts 'sudo systemctl stop irie-calculator.service'
+ssh irie-ops-ts 'sudo systemctl disable --now irie-calculator.service'
 ```
 
 Rollback:
 
 ```bash
-ssh irie-ops-ts 'sudo systemctl start irie-calculator.service'
+ssh irie-ops-ts 'sudo systemctl enable --now irie-calculator.service'
 ```
 
 Restore record `56ab2de2da859a62212cf00ddc27e61e` to
@@ -120,4 +131,5 @@ The migration did not alter these local changes:
 
 The isolated migration checkout is
 `/Users/irieagent/Documents/New project/wave4-irie-calculator-20260828`.
-DigitalOcean remains active and unchanged pending cutover.
+DigitalOcean retains its application and service definition for rollback but
+does not serve production traffic.

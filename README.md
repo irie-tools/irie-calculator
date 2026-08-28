@@ -1,10 +1,9 @@
 # Irie Calculator
 
-> Hostinger migration staging for `calculator.iriecommerce.com` passed on
-> August 28, 2026. DigitalOcean still serves that hostname pending the
-> Cloudflare switch. The separate Vercel deployment remains available. See
-> [`MIGRATION.md`](MIGRATION.md) for source mapping, rollback, and untouched
-> local work.
+> `calculator.iriecommerce.com` moved to Hostinger on August 28, 2026.
+> DigitalOcean is inactive, disabled, and retained for rollback. The separate
+> Vercel deployment remains available. See [`MIGRATION.md`](MIGRATION.md) for
+> source mapping, cutover evidence, rollback, and untouched local work.
 
 Irie Calculator is a static calculator site for everyday money decisions. It is built as plain HTML, CSS, and JavaScript so agents can understand and change it quickly without a framework build step.
 
